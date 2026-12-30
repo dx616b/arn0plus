@@ -156,7 +156,7 @@ var server = http.createServer(function (req, res) {
         return;
     }
     if (req.method === 'POST' && parsed.pathname === '/screen-off') {
-        // Asks Vetro's "Arn0+" Shard to turn the screen off; see vetro-screen-off.js.
+        // Asks a supported Vetro Shard to turn the screen off; see vetro-screen-off.js.
         loadVetroModules();
         req.resume();
         var offPort = VetroMemory.normalizePort(parsed.query && parsed.query.port);

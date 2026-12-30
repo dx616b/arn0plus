@@ -9,6 +9,6 @@ Oda installs alongside Arn0+ so you can verify the new app before removing the o
 5. Verify Home, sources, credentials, saved photos, music, weather, Quick Picks, and the screensaver. Keep Arn0+ installed until Oda works. If automatic backup cleanup failed, Oda → **Settings → Advanced → Delete Oda migration backup**.
 6. Uninstall Arn0+ yourself only after confirming the migration.
 
-The temporary backup is **not encrypted** and contains saved passwords/API keys and pinned-photo data. It stays on the TV and is deleted after a successful import; shared Documents may be readable by other apps. Do not copy or share the file. Oda uses a separate Vetro Shard, so enable the Oda Shard in Vetro before using screen-off.
+The temporary backup is **not encrypted** and contains saved passwords/API keys and pinned-photo data. It stays on the TV and is deleted after a successful import; shared Documents may be readable by other apps. Do not copy or share the file. Until both launchers have dual-Shard support, install and enable Oda's Vetro Shard before using screen-off in Oda.
 
 **TV validation:** End-to-end settings transfer, pinned-picture restore, and automatic file cleanup were confirmed on a Samsung QE55Q77DATXXH using the `kBn5` test copy. Other Samsung TV models still need validation before this flow is recommended generally.
