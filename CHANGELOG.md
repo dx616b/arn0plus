@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Vetro
+- Use the Arn0+ Shard first, with fallback to Oda's plugin ID so either installed Shard can serve screen-off requests; report which one answered.
+
 ## 0.10.0
 
 ### Home

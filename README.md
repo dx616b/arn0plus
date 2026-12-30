@@ -20,9 +20,9 @@ playing, or pare Home back to the shortcuts you use every day.
 - **An OLED-conscious screensaver:** photos pan or zoom while the clock drifts independently,
   alongside captions, weather, and music. The optional **Keep TV screen saver away** workaround
   was confirmed on one Samsung S90H ([details](docs/oled-screensaver.md)); results may vary by model.
-- **Screen off, sound on:** after the screensaver fades to black, Vetro and the Arn0+ Shard can turn
-  off the panel while music continues. This optional feature requires the Shard's root `exec`
-  permission in Vetro.
+- **Screen off, sound on:** after the screensaver fades to black, Vetro and either the Arn0+ or
+  Oda Shard can turn off the panel while music continues. Arn0+ tries its own Shard first, then
+  falls back to Oda's; the active Shard needs Vetro's root `exec` permission.
 
 | Apps + Quick picks | Apps + Consoles |
 | --- | --- |
@@ -107,14 +107,15 @@ Vetro is optional, and is the only supported way to remap the TV's Home button. 
 
 ### Optional Vetro screen-off
 
-Arn0+ includes a companion service for local CPU metrics and communication between Arn0+ and its
-**Arn0+ Vetro Shard**. Manage Vetro centrally at **Settings → System → Vetro integration**: enable it,
-set the port, and run the end-to-end screen-off test there. Screen-off and Vetro-backed app rankings
-remain separate, opt-in features; core resource readings and the normal black screensaver work without Vetro.
-Vetro app rankings do not require the Arn0+ Shard.
+Arn0+ includes a companion service for local CPU metrics and communication with Vetro. Manage Vetro
+centrally at **Settings → System → Vetro integration**: enable it, set the port, and run the
+end-to-end screen-off test there. Screen-off and Vetro-backed app rankings remain separate, opt-in
+features; core resource readings and the normal black screensaver work without Vetro. Vetro app
+rankings do not require a Shard.
 
-Install and enable the Shard in Vetro either from **Shards → Library** (search for **Arn0+**) or
-manually:
+Arn0+ prefers its own Shard, but recognizes Oda's Shard (`oda`) as a fallback. If the Oda Shard is
+already installed and enabled, no extra plugin is needed. Otherwise install the Arn0+ Shard from
+**Shards → Library** (search for **Arn0+**) or manually:
 
 1. Download `arn0-*.vplugin` from the [latest Arn0+ release](https://github.com/dx616b/arn0-tv/releases/latest).
 2. In Vetro, use **Developer mode → Install from file**, select the downloaded plugin, then enable
@@ -122,7 +123,7 @@ manually:
 3. In Arn0+, open **Settings → System → Vetro integration**, switch Vetro **On**, set **Port** if
    needed, and run the end-to-end Test. It turns off the panel; press any remote button to wake it.
 4. Open **Settings → Screen saver** and set **Screen off → On**. This per-feature switch is only
-   available while Vetro and the Arn0+ Shard are connected.
+   available while Vetro and either supported Shard are connected.
 
 Screen-off has been tested on a Samsung TV running Tizen 9.0, firmware `T-PTMLDDEUC-0090`
 (ARMv7, kernel 5.4). Other TV models and firmware are unverified. If it works or fails for you,
