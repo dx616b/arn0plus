@@ -239,6 +239,30 @@ h1, h2 {
     --home-plate: rgba(32, 38, 52, 0.06);
 }
 
+/* Small, non-interactive transition notice above the Home header. */
+.oda-migration-notice {
+    position: absolute;
+    top: 24px;
+    left: 50%;
+    right: auto;
+    z-index: 2;
+    max-width: none;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    box-sizing: border-box;
+    padding: 8px 14px;
+    border-radius: 12px;
+    background: rgba(32, 38, 52, 0.72);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+    color: rgba(244, 245, 247, 0.9);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.25;
+    text-align: center;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
+    pointer-events: none;
+}
+
 #home.header-plate-off .clock::before {
     background: transparent;
     box-shadow: none;

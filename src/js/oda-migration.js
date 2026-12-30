@@ -281,16 +281,16 @@
 
     function exportForOda() {
         if (!window.UI || !UI.menu) return;
-        UI.menu('Create Oda migration backup?', [
+        UI.menu('Prepare Oda migration?', [
             { label: 'Cancel', kind: 'action', current: true },
             {
-                label: 'Create unencrypted backup', kind: 'danger', run: function () {
+                label: 'Create transfer file', kind: 'action', run: function () {
                     withBusy(collectPayload().then(function (payload) {
                         return writeDocument(JSON.stringify(payload));
-                    }), 'Backup saved to TV Documents. It is unencrypted; keep it on this TV and import it into Oda now.');
+                    }), 'Backup ready. Open Oda → Settings → Advanced → Import Arn0+ setup, then verify Oda before removing Arn0+.');
                 }
             }
-        ], { detail: 'This temporary file includes saved passwords, API keys and pinned photos in plain text. Apps with shared-storage access may read it.' });
+        ], { detail: 'First install Oda. After creating this temporary file, open Oda → Settings → Advanced → Import Arn0+ setup. Verify Oda before removing Arn0+. The file includes saved credentials and pinned photos, and is deleted after import.' });
     }
 
     function importFromArn0() {
@@ -303,7 +303,7 @@
                         if (text.length > MAX_FILE_CHARS) throw new Error('backup-too-large');
                         var payload;
                         try { payload = validatePayload(JSON.parse(text)); } catch (e) { throw new Error('backup-format'); }
-                        UI.menu('Import unencrypted backup?', [
+                        UI.menu('Import Arn0+ backup?', [
                             { label: 'Cancel', kind: 'action', current: true },
                             {
                                 label: 'Import settings', kind: 'danger', run: function () {
@@ -318,7 +318,7 @@
                                     });
                                 }
                             }
-                        ], { detail: 'This file contains saved credentials. Import is local to this TV; it is deleted after a successful import.' });
+                        ], { detail: 'Import is local to this TV. The temporary backup is removed after a successful import; verify Oda before uninstalling Arn0+.' });
                     }).catch(toastError);
                 }
             }
