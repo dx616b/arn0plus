@@ -20,10 +20,11 @@ function fakeEl(tag, className = '', textContent = '') {
     return el;
 }
 
-test('Prepare Oda migration is visibly disabled and cannot be focused or activated', () => {
+test('Prepare Oda migration is enabled, focusable and activates the exporter', () => {
     const list = fakeEl('ul');
     const view = { querySelector: () => list };
     let registered;
+    let exports = 0;
     const UI = {
         KEY: { LEFT: 37, RIGHT: 39 },
         $: () => view,
@@ -31,24 +32,28 @@ test('Prepare Oda migration is visibly disabled and cannot be focused or activat
         children: el => el.children,
         register: (name, definition) => { registered = definition; }
     };
-    const ctx = vm.createContext({ UI, LAUNCHER_CONFIG: { devLogUrl: '' } });
+    const ctx = vm.createContext({
+        UI,
+        LAUNCHER_CONFIG: { devLogUrl: '' },
+        OdaMigration: { exportForOda: () => { exports++; } }
+    });
     ctx.window = ctx;
     vm.runInContext(advancedSource, ctx);
     vm.runInContext(coreSource, ctx);
 
     const entries = ctx.SettingsAdvanced.entries();
     const odaEntry = entries.find(entry => entry.label === 'Prepare Oda migration');
-    assert.equal(odaEntry.disabled, true);
+    assert.ok(odaEntry);
+    assert.notEqual(odaEntry.disabled, true);
 
     ctx.SettingsCore.registerList('advanced', () => entries, [], false);
     registered.onShow();
     const row = list.children.find(item => item._item === odaEntry);
-    assert.ok(row.className.includes('setting-row-disabled'));
-    assert.equal(row.attributes['aria-disabled'], 'true');
-    assert.equal(registered.rows().some(items => items.includes(row)), false);
+    assert.ok(row);
+    assert.equal(row.className.includes('setting-row-disabled'), false);
+    assert.equal(row.attributes['aria-disabled'], undefined);
+    assert.equal(registered.rows().some(items => items.includes(row)), true);
 
-    let activated = false;
-    odaEntry.run = () => { activated = true; };
     registered.activate(odaEntry);
-    assert.equal(activated, false);
+    assert.equal(exports, 1);
 });
