@@ -77,8 +77,8 @@ function createApp(options = {}) {
     const window = {
         tizen: { filesystem: documentFs(files, fsCalls) },
         UI: {
-            menu(title, rows) {
-                menus.push(title);
+            menu(title, rows, details) {
+                menus.push({ title, rows, details });
                 if (options.choose) options.choose(title, rows);
             },
             busy(promise) { pending.push(promise); return promise; },
@@ -122,9 +122,15 @@ function createApp(options = {}) {
 
 test('export writes a valid backup using synchronous File create/resolve APIs', async () => {
     const app = createApp({ choose(title, rows) {
-        if (title === 'Create Oda migration backup?') rows[1].run();
+        if (title === 'Prepare Oda migration?') rows[1].run();
     } });
     app.window.OdaMigration.exportForOda();
+    assert.equal(app.menus[0].title, 'Prepare Oda migration?');
+    assert.equal(app.menus[0].rows[1].label, 'Create transfer file');
+    assert.match(app.menus[0].details.detail, /First install Oda/);
+    assert.match(app.menus[0].details.detail, /Settings → Advanced → Import Arn0\+ setup/);
+    assert.match(app.menus[0].details.detail, /Verify Oda before removing Arn0\+/);
+    assert.doesNotMatch(app.menus[0].details.detail, /unencrypted/i);
     assert.equal(app.pending.length, 1);
     await app.pending[0];
     const saved = app.files.get('oda-migration.json');
@@ -135,13 +141,13 @@ test('export writes a valid backup using synchronous File create/resolve APIs', 
     assert.ok(app.fsCalls.includes('createFile:oda-migration.json'));
     assert.ok(app.fsCalls.includes('resolve:oda-migration.json'));
     assert.ok(app.fsCalls.includes('openStream:w:UTF-8'));
-    assert.equal(app.toasts.at(-1), 'Backup saved to TV Documents. It is unencrypted; keep it on this TV and import it into Oda now.');
+    assert.equal(app.toasts.at(-1), 'Backup ready. Open Oda → Settings → Advanced → Import Arn0+ setup, then verify Oda before removing Arn0+.');
 });
 
 test('export resolves and overwrites an existing backup without creating another file', async () => {
     const files = new Map([['oda-migration.json', 'old data']]);
     const app = createApp({ files, choose(title, rows) {
-        if (title === 'Create Oda migration backup?') rows[1].run();
+        if (title === 'Prepare Oda migration?') rows[1].run();
     } });
     app.window.OdaMigration.exportForOda();
     await app.pending[0];
@@ -162,7 +168,7 @@ test('Oda imports settings and credentials, then deletes the backup via its pare
     })]]);
     const app = createApp({ files, choose(title, rows) {
         if (title === 'Import Arn0+ setup?') rows[1].run();
-        if (title === 'Import unencrypted backup?') rows[1].run();
+        if (title === 'Import Arn0+ backup?') rows[1].run();
     } });
     app.window.OdaMigration.importFromArn0();
     await new Promise(resolve => setImmediate(resolve));
@@ -182,7 +188,7 @@ test('export includes a bounded reason when pinned-photo storage rejects the rea
     const app = createApp({
         exportPins: () => Promise.reject(new Error('IndexedDB access denied')),
         choose(title, rows) {
-            if (title === 'Create Oda migration backup?') rows[1].run();
+            if (title === 'Prepare Oda migration?') rows[1].run();
         }
     });
     app.window.OdaMigration.exportForOda();
