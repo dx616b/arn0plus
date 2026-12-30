@@ -57,7 +57,6 @@
         entries.push({
             label: 'Prepare Oda migration',
             kind: 'action',
-            disabled: true,
             run: function () { window.OdaMigration.exportForOda(); }
         });
         entries.push({ label: 'Lab', run: function () { UI.show('lab'); } });

@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Migration
+- Enable **Prepare Oda migration** after end-to-end settings transfer, pinned-photo restore and backup cleanup were verified on one Samsung TV; other models still need validation.
+
 ## 0.10.0
 
 ### Home
